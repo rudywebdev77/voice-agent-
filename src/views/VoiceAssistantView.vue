@@ -1,0 +1,325 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import {
+  Bot,
+  Database,
+  Mic,
+  MicOff,
+  PhoneOff,
+  Send,
+  User,
+  AlertTriangle,
+} from 'lucide-vue-next';
+import SafetyBanner from '@/components/SafetyBanner.vue';
+import VoiceOrb from '@/components/VoiceOrb.vue';
+import { useLiveVoice } from '@/composables/useLiveVoice';
+import { useVoiceStore } from '@/stores/voiceStore';
+import type { LanguageMode } from '@/types';
+
+const voiceStore = useVoiceStore();
+const { audioElementRef, startSession, endSession, toggleMute, sendTextPrompt } = useLiveVoice();
+
+const textInput = ref('');
+
+const isSessionActive = computed(
+  () =>
+    voiceStore.status === 'Listening' ||
+    voiceStore.status === 'Processing' ||
+    voiceStore.status === 'Speaking' ||
+    voiceStore.status === 'Reconnecting',
+);
+
+const languageOptions: Array<{ value: LanguageMode; label: string }> = [
+  { value: 'auto', label: 'Auto (EN / UR / Roman)' },
+  { value: 'en', label: 'English' },
+  { value: 'ur', label: 'Urdu (اردو)' },
+  { value: 'roman-ur', label: 'Roman Urdu' },
+  { value: 'mixed', label: 'Mixed Bilingual' },
+];
+
+const suggestedQuestions = [
+  {
+    lang: 'English',
+    text: 'What is Panadol used for and what are its side effects?',
+  },
+  {
+    lang: 'Roman Urdu',
+    text: 'Kya Brufen aur Disprin ek saath le sakte hain?',
+  },
+  {
+    lang: 'Urdu',
+    text: 'آگمینٹن (Augmentin) کو کیسے محفوظ رکھا جائے؟',
+  },
+  {
+    lang: 'Mixed',
+    text: 'Calpol syrup bachon ke liye use karte waqt kya precautions zaroori hain?',
+  },
+];
+
+function handleOrbClick() {
+  if (isSessionActive.value) {
+    void endSession();
+  } else {
+    void startSession();
+  }
+}
+
+async function handleSendText() {
+  if (!textInput.value.trim() || !isSessionActive.value) return;
+  const msg = textInput.value;
+  textInput.value = '';
+  await sendTextPrompt(msg);
+}
+
+async function handleSuggestionClick(question: string) {
+  if (!isSessionActive.value) {
+    await startSession();
+  }
+  if (isSessionActive.value) {
+    await sendTextPrompt(question);
+  }
+}
+</script>
+
+<template>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Hidden audio element for WebRTC remote AI voice playback -->
+    <audio ref="audioElementRef" autoplay playsinline class="hidden" />
+
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- Left Column: Voice Assistant Control Center -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600"
+              >
+                <Bot class="h-5 w-5" />
+              </div>
+              <div>
+                <h1 class="text-base font-bold text-slate-900">MediVoice Pharmacy Assistant</h1>
+                <p class="text-xs text-slate-500">Gemini Live API · WebRTC Voice</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voice Orb + Waveform -->
+          <VoiceOrb
+            :status="voiceStore.status"
+            :audio-level="voiceStore.audioLevel"
+            :is-muted="voiceStore.isMuted"
+            @toggle-session="handleOrbClick"
+          />
+
+          <!-- Primary Controls -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <button
+              v-if="!isSessionActive"
+              type="button"
+              @click="startSession"
+              :disabled="voiceStore.status === 'Connecting'"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60"
+            >
+              <Mic class="h-4 w-4" />
+              <span>{{ voiceStore.status === 'Connecting' ? 'Connecting...' : 'Start Conversation' }}</span>
+            </button>
+
+            <template v-else>
+              <button
+                type="button"
+                @click="toggleMute"
+                :class="[
+                  'inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-semibold transition',
+                  voiceStore.isMuted
+                    ? 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100',
+                ]"
+              >
+                <MicOff v-if="voiceStore.isMuted" class="h-4 w-4" />
+                <Mic v-else class="h-4 w-4 text-emerald-600" />
+                <span>{{ voiceStore.isMuted ? 'Unmute Mic' : 'Mute Mic' }}</span>
+              </button>
+
+              <button
+                type="button"
+                @click="endSession"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700"
+              >
+                <PhoneOff class="h-4 w-4" />
+                <span>End Session</span>
+              </button>
+            </template>
+          </div>
+
+          <!-- Error Banner -->
+          <div
+            v-if="voiceStore.errorMessage"
+            class="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 flex items-start gap-2.5"
+          >
+            <AlertTriangle class="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
+            <span>{{ voiceStore.errorMessage }}</span>
+          </div>
+
+          <!-- Language & Consent Settings -->
+          <div class="mt-6 space-y-4 border-t border-slate-100 pt-5">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Preferred Language Mode
+              </label>
+              <select
+                v-model="voiceStore.languageMode"
+                :disabled="isSessionActive"
+                class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none disabled:opacity-60"
+              >
+                <option v-for="opt in languageOptions" :key="opt.value" :value="opt.value">
+                  {{ opt.label }}
+                </option>
+              </select>
+            </div>
+
+            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+              <input
+                v-model="voiceStore.consentToSaveTranscript"
+                type="checkbox"
+                :disabled="isSessionActive"
+                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              />
+              <span>
+                Save conversation transcript to History (you can delete saved sessions anytime).
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <SafetyBanner compact />
+      </div>
+
+      <!-- Right Column: Live Transcript & Suggested Questions -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <div
+          class="flex flex-1 flex-col rounded-3xl border border-slate-200 bg-white shadow-sm min-h-[460px] max-h-[640px]"
+        >
+          <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Live Conversation Transcript</h2>
+              <p class="text-xs text-slate-500">
+                User speech, verified tool lookups, and AI responses appear here in real time.
+              </p>
+            </div>
+            <button
+              v-if="voiceStore.transcripts.length > 0 && !isSessionActive"
+              type="button"
+              @click="voiceStore.clearTranscripts()"
+              class="text-xs font-medium text-slate-500 hover:text-slate-800"
+            >
+              Clear
+            </button>
+          </div>
+
+          <!-- Transcript Feed -->
+          <div class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div
+              v-if="voiceStore.transcripts.length === 0"
+              class="flex h-full flex-col items-center justify-center py-10 text-center"
+            >
+              <div class="rounded-2xl bg-slate-50 p-4 text-slate-400">
+                <Mic class="h-8 w-8" />
+              </div>
+              <p class="mt-3 text-sm font-semibold text-slate-700">
+                Ready to listen in English, Urdu, or Roman Urdu
+              </p>
+              <p class="mt-1 max-w-md text-xs text-slate-500">
+                Tap "Start Conversation" and ask a question, or try one of the suggested prompts
+                below.
+              </p>
+            </div>
+
+            <div
+              v-for="entry in voiceStore.transcripts"
+              :key="entry.id"
+              :class="[
+                'flex gap-3',
+                entry.role === 'user' ? 'justify-end' : 'justify-start',
+              ]"
+            >
+              <div
+                v-if="entry.role !== 'user'"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+                :class="
+                  entry.role === 'tool'
+                    ? 'bg-sky-50 text-sky-600'
+                    : 'bg-emerald-50 text-emerald-600'
+                "
+              >
+                <Database v-if="entry.role === 'tool'" class="h-4 w-4" />
+                <Bot v-else class="h-4 w-4" />
+              </div>
+
+              <div
+                :class="[
+                  'max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
+                  entry.role === 'user'
+                    ? 'bg-slate-900 text-white'
+                    : entry.role === 'tool'
+                      ? 'border border-sky-200 bg-sky-50/70 text-sky-900 text-xs'
+                      : 'border border-slate-200 bg-slate-50 text-slate-800',
+                ]"
+              >
+                <p class="whitespace-pre-wrap">{{ entry.text }}</p>
+              </div>
+
+              <div
+                v-if="entry.role === 'user'"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-slate-700"
+              >
+                <User class="h-4 w-4" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Text Prompt Bar while session is active -->
+          <form
+            @submit.prevent="handleSendText"
+            class="border-t border-slate-100 p-4 flex items-center gap-2"
+          >
+            <input
+              v-model="textInput"
+              type="text"
+              :disabled="!isSessionActive"
+              placeholder="Type a follow-up question during an active voice session..."
+              class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none disabled:opacity-60"
+            />
+            <button
+              type="submit"
+              :disabled="!isSessionActive || !textInput.trim()"
+              class="inline-flex items-center justify-center rounded-xl bg-emerald-600 p-2.5 text-white transition hover:bg-emerald-700 disabled:opacity-40"
+              aria-label="Send text prompt"
+            >
+              <Send class="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+
+        <!-- Suggested Questions -->
+        <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Suggested Questions (English · Urdu · Roman Urdu)
+          </h3>
+          <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+            <button
+              v-for="q in suggestedQuestions"
+              :key="q.text"
+              type="button"
+              @click="handleSuggestionClick(q.text)"
+              class="cursor-pointer rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:border-emerald-300 hover:shadow-xs"
+            >
+              <span class="text-[11px] font-semibold text-emerald-700">{{ q.lang }}</span>
+              <p class="mt-0.5 text-xs font-medium text-slate-800">{{ q.text }}</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
