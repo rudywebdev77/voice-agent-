@@ -161,8 +161,42 @@ async function handleSuggestionClick(question: string) {
             <span>{{ voiceStore.errorMessage }}</span>
           </div>
 
-          <!-- Language & Consent Settings -->
+          <!-- Language, Voice & Consent Settings -->
           <div class="mt-6 space-y-4 border-t border-slate-100 pt-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                Assistant Voice
+              </label>
+              <div class="mt-1.5 grid grid-cols-2 gap-2 rounded-xl bg-slate-100/90 p-1 border border-slate-200/70">
+                <button
+                  type="button"
+                  :disabled="isSessionActive"
+                  @click="voiceStore.voiceGender = 'female'"
+                  :class="[
+                    'cursor-pointer rounded-lg py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60',
+                    voiceStore.voiceGender === 'female'
+                      ? 'bg-white text-emerald-700 shadow-xs ring-1 ring-slate-200/80'
+                      : 'text-slate-600 hover:text-slate-900',
+                  ]"
+                >
+                  Woman (Warm)
+                </button>
+                <button
+                  type="button"
+                  :disabled="isSessionActive"
+                  @click="voiceStore.voiceGender = 'male'"
+                  :class="[
+                    'cursor-pointer rounded-lg py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60',
+                    voiceStore.voiceGender === 'male'
+                      ? 'bg-white text-emerald-700 shadow-xs ring-1 ring-slate-200/80'
+                      : 'text-slate-600 hover:text-slate-900',
+                  ]"
+                >
+                  Man (Calm)
+                </button>
+              </div>
+            </div>
+
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
                 Preferred Language Mode

@@ -146,6 +146,7 @@ export function useLiveVoice() {
     try {
       credentials = await api.createLiveSession({
         languageMode: voiceStore.languageMode,
+        voiceGender: voiceStore.voiceGender,
         consentToSaveTranscript: voiceStore.consentToSaveTranscript,
       });
       voiceStore.activeConversationId = credentials.conversationId;

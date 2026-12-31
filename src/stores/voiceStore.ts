@@ -1,11 +1,12 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import type { LanguageMode, TranscriptEntry, VoiceConnectionState } from '@/types';
+import type { LanguageMode, TranscriptEntry, VoiceConnectionState, VoiceGender } from '@/types';
 
 export const useVoiceStore = defineStore('voice', () => {
   const status = ref<VoiceConnectionState>('Disconnected');
   const isMuted = ref(false);
   const languageMode = ref<LanguageMode>('auto');
+  const voiceGender = ref<VoiceGender>('female');
   const consentToSaveTranscript = ref(true);
   const activeConversationId = ref<string | null>(null);
   const activeInteractionId = ref<string | null>(null);
@@ -75,6 +76,7 @@ export const useVoiceStore = defineStore('voice', () => {
     status,
     isMuted,
     languageMode,
+    voiceGender,
     consentToSaveTranscript,
     activeConversationId,
     activeInteractionId,

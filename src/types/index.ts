@@ -9,6 +9,8 @@ export type VoiceConnectionState =
 
 export type LanguageMode = 'auto' | 'en' | 'ur' | 'roman-ur' | 'mixed';
 
+export type VoiceGender = 'female' | 'male';
+
 export interface TranscriptEntry {
   id: string;
   role: 'user' | 'assistant' | 'tool' | 'system';

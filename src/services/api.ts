@@ -4,6 +4,7 @@ import type {
   LanguageMode,
   LiveSessionCredentials,
   Medicine,
+  VoiceGender,
 } from '@/types';
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/$/, '');
@@ -64,6 +65,7 @@ export const api = {
 
   createLiveSession(body: {
     languageMode: LanguageMode;
+    voiceGender?: VoiceGender;
     consentToSaveTranscript: boolean;
     title?: string;
   }) {
