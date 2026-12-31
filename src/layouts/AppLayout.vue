@@ -41,7 +41,7 @@ const navItems = [
               MediVoice <span class="text-emerald-600">AI</span>
             </span>
             <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">
-              Educational Pharmacy Assistant
+              AI Pharmacy Assistant
             </span>
           </div>
         </RouterLink>
@@ -105,8 +105,9 @@ const navItems = [
     <footer class="border-t border-slate-200 bg-slate-50/70 py-8 mt-12">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p>
-          <span class="font-semibold text-slate-700">MediVoice AI</span> — Educational Portfolio
-          Project. Not a substitute for professional medical or pharmacy advice.
+          <span class="font-semibold text-slate-700">MediVoice AI</span> — Trusted Pharmacy
+          Information &amp; Guidance. For educational purposes only; always consult a licensed
+          doctor or pharmacist.
         </p>
         <div class="flex items-center gap-4">
           <a href="https://www.dra.gov.pk/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600">

@@ -40,7 +40,7 @@ const sources = [
           <h2 class="text-base font-bold text-slate-900">AI Limitations</h2>
         </div>
         <ul class="space-y-2 text-sm text-slate-600">
-          <li>• MediVoice AI is an educational portfolio project, not a clinical decision system.</li>
+          <li>• MediVoice AI is an educational pharmacy information assistant, not a clinical decision system.</li>
           <li>• It cannot diagnose illnesses, prescribe medicines, or calculate dosages.</li>
           <li>• It never advises stopping prescribed medications or guarantees combination safety.</li>
           <li>• Always consult a qualified doctor or pharmacist for personal medical advice.</li>
@@ -53,10 +53,10 @@ const sources = [
           <h2 class="text-base font-bold text-slate-900">Data Privacy &amp; Security</h2>
         </div>
         <ul class="space-y-2 text-sm text-slate-600">
-          <li>• Live Gemini interactions are created with <code class="text-xs">store: false</code>.</li>
-          <li>• The browser only receives an interaction-scoped temporary auth token.</li>
-          <li>• Microphone audio is captured only after explicit user permission and released on stop.</li>
-          <li>• Transcripts are saved to History only when user consent is checked.</li>
+          <li>• Live voice sessions are ephemeral and not retained by the AI provider.</li>
+          <li>• Each voice session uses a temporary, session-scoped authentication token.</li>
+          <li>• Microphone audio is captured only after your explicit permission and released when you end the session.</li>
+          <li>• Transcripts are saved to History only when you choose to enable saving.</li>
         </ul>
       </div>
     </div>

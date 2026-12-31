@@ -14,9 +14,9 @@ import SafetyBanner from '@/components/SafetyBanner.vue';
 const features = [
   {
     icon: Mic,
-    title: 'Real-Time Voice Assistant',
+    title: 'Real-Time Voice Consultation',
     description:
-      'Speak naturally over WebRTC using Google Gemini Live API with low-latency voice responses and live transcripts.',
+      'Speak naturally and receive clear, instant voice responses with a live written transcript.',
   },
   {
     icon: Globe,
@@ -41,18 +41,18 @@ const features = [
 const steps = [
   {
     step: '01',
-    title: 'Grant Microphone Access',
-    text: 'Tap Start Assistant and allow microphone access in your browser for secure WebRTC audio.',
+    title: 'Allow Microphone Access',
+    text: 'Click Start Voice Assistant and allow microphone access in your browser to begin a private audio session.',
   },
   {
     step: '02',
     title: 'Ask in Your Language',
-    text: 'Ask about a medicine, side effect, or interaction in English, Urdu, or Roman Urdu.',
+    text: 'Ask about any medicine, side effect, storage instruction, or interaction in English, Urdu, or Roman Urdu.',
   },
   {
     step: '03',
-    title: 'Verified Tool Retrieval',
-    text: 'MediVoice queries backend-controlled MongoDB pharmacy tools — never inventing medical facts.',
+    title: 'Verified Pharmacy Guidance',
+    text: 'MediVoice retrieves information strictly from verified pharmacy reference records and highlights safety precautions.',
   },
 ];
 </script>
@@ -68,7 +68,7 @@ const steps = [
           class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700"
         >
           <Sparkles class="h-3.5 w-3.5" />
-          <span>Powered by Gemini Live API &amp; WebRTC</span>
+          <span>Trusted Multilingual Pharmacy Guidance</span>
         </div>
 
         <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
@@ -115,7 +115,7 @@ const steps = [
       <div class="mb-8">
         <h2 class="text-2xl font-bold text-slate-900">Core Capabilities</h2>
         <p class="mt-1 text-sm text-slate-600">
-          Built with safety-first backend tool calling and verified reference sources.
+          Built with medical safety guardrails and verified pharmacy reference sources.
         </p>
       </div>
 

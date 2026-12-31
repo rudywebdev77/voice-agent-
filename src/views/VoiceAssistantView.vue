@@ -99,7 +99,7 @@ async function handleSuggestionClick(question: string) {
               </div>
               <div>
                 <h1 class="text-base font-bold text-slate-900">MediVoice Pharmacy Assistant</h1>
-                <p class="text-xs text-slate-500">Gemini Live API · WebRTC Voice</p>
+                <p class="text-xs text-slate-500">Live Voice Consultation · English, Urdu &amp; Roman Urdu</p>
               </div>
             </div>
           </div>
@@ -202,9 +202,9 @@ async function handleSuggestionClick(question: string) {
         >
           <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Live Conversation Transcript</h2>
+              <h2 class="text-base font-bold text-slate-900">Conversation Transcript</h2>
               <p class="text-xs text-slate-500">
-                User speech, verified tool lookups, and AI responses appear here in real time.
+                Your questions and assistant responses appear here in real time.
               </p>
             </div>
             <button
@@ -227,11 +227,11 @@ async function handleSuggestionClick(question: string) {
                 <Mic class="h-8 w-8" />
               </div>
               <p class="mt-3 text-sm font-semibold text-slate-700">
-                Ready to listen in English, Urdu, or Roman Urdu
+                How can I help with your medicine questions today?
               </p>
               <p class="mt-1 max-w-md text-xs text-slate-500">
-                Tap "Start Conversation" and ask a question, or try one of the suggested prompts
-                below.
+                Click "Start Conversation" to speak in English, Urdu, or Roman Urdu, or select a
+                sample question below.
               </p>
             </div>
 
@@ -304,7 +304,7 @@ async function handleSuggestionClick(question: string) {
         <!-- Suggested Questions -->
         <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-5">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Suggested Questions (English · Urdu · Roman Urdu)
+            Sample Questions You Can Ask
           </h3>
           <div class="mt-3 grid gap-2.5 sm:grid-cols-2">
             <button

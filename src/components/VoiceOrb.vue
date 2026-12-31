@@ -35,25 +35,25 @@ const statusMeta = computed(() => {
       return {
         badge: 'bg-amber-50 text-amber-700 border-amber-200',
         dot: 'bg-amber-500',
-        label: 'Connecting to Gemini Live...',
+        label: 'Connecting voice assistant...',
       };
     case 'Listening':
       return {
         badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
         dot: 'bg-emerald-500 animate-pulse',
-        label: props.isMuted ? 'Connected (Microphone Muted)' : 'Listening — Speak naturally',
+        label: props.isMuted ? 'Microphone muted' : 'Listening — Speak naturally',
       };
     case 'Processing':
       return {
         badge: 'bg-sky-50 text-sky-700 border-sky-200',
         dot: 'bg-sky-500 animate-ping',
-        label: 'Consulting verified pharmacy knowledge...',
+        label: 'Checking verified medicine records...',
       };
     case 'Speaking':
       return {
         badge: 'bg-emerald-100 text-emerald-800 border-emerald-300',
         dot: 'bg-emerald-600 animate-pulse',
-        label: 'MediVoice Assistant Speaking',
+        label: 'MediVoice Assistant is speaking',
       };
     case 'Reconnecting':
       return {

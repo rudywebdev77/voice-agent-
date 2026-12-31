@@ -263,7 +263,7 @@ export function useLiveVoice() {
               id: `tool-${callId || Date.now()}`,
               role: 'tool',
               toolName,
-              text: `Checking verified pharmacy database via ${toolName}...`,
+              text: 'Checking verified pharmacy reference records...',
               timestamp: new Date().toISOString(),
               isFinal: true,
             });
