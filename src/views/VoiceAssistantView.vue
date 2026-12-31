@@ -179,7 +179,7 @@ async function handleSuggestionClick(question: string) {
                       : 'text-slate-600 hover:text-slate-900',
                   ]"
                 >
-                  Woman (Warm)
+                  Aoede
                 </button>
                 <button
                   type="button"
@@ -192,7 +192,7 @@ async function handleSuggestionClick(question: string) {
                       : 'text-slate-600 hover:text-slate-900',
                   ]"
                 >
-                  Man (Calm)
+                  Charon
                 </button>
               </div>
             </div>
