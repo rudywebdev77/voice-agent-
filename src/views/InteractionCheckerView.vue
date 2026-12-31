@@ -65,7 +65,7 @@ function severityBadgeClass(severity: string) {
     <SafetyBanner />
 
     <!-- Input Card -->
-    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
+    <div class="premium-card rounded-3xl p-6 space-y-5">
       <form @submit.prevent="addMedicine()" class="flex flex-col sm:flex-row gap-3">
         <input
           v-model="newMedicine"
@@ -120,7 +120,7 @@ function severityBadgeClass(severity: string) {
           type="button"
           @click="handleCheck"
           :disabled="medicineInputs.length < 2 || store.checkingInteractions"
-          class="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-50"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50"
         >
           <GitCompare class="h-4 w-4" />
           <span>{{ store.checkingInteractions ? 'Checking...' : 'Check Interactions' }}</span>

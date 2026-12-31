@@ -34,7 +34,7 @@ const sources = [
     <SafetyBanner variant="emergency" />
 
     <div class="grid gap-6 md:grid-cols-2">
-      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+      <div class="premium-card rounded-3xl p-6 space-y-3">
         <div class="flex items-center gap-2.5 text-emerald-700">
           <ShieldAlert class="h-5 w-5" />
           <h2 class="text-base font-bold text-slate-900">AI Limitations</h2>
@@ -47,7 +47,7 @@ const sources = [
         </ul>
       </div>
 
-      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+      <div class="premium-card rounded-3xl p-6 space-y-3">
         <div class="flex items-center gap-2.5 text-emerald-700">
           <Lock class="h-5 w-5" />
           <h2 class="text-base font-bold text-slate-900">Data Privacy &amp; Security</h2>
@@ -61,7 +61,7 @@ const sources = [
       </div>
     </div>
 
-    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+    <div class="premium-card rounded-3xl p-6 space-y-4">
       <div class="flex items-center gap-2.5 text-emerald-700">
         <BookOpen class="h-5 w-5" />
         <h2 class="text-base font-bold text-slate-900">Verified Reference Sources</h2>
